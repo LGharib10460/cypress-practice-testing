@@ -1,0 +1,27 @@
+{
+  "name": "cypress-practice-testing-pom-bdd",
+  "version": "2.0.0",
+  "description": "Cypress POM + BDD testing",
+  "main": "index.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:headless": "cypress run --headless",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:firefox": "cypress run --browser firefox",
+    "cy:run:edge": "cypress run --browser edge",
+    "cy:run:tags": "cypress run --env TAGS=@smoke",
+    "report:merge": "mochawesome-merge cypress/reports/*.json -o cypress/reports/merged-report.json",
+    "report:generate": "marge cypress/reports/merged-report.json --reportDir cypress/reports/final",
+    "report:full": "npm run report:merge && npm run report:generate",
+    "lint": "eslint cypress/"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^20.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.0",
+    "cypress": "^13.0.0",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^4.4.1",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}
